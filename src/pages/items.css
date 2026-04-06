@@ -1,0 +1,207 @@
+@import url('https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap');
+body {
+  margin: 0;
+  padding: 0;
+  overflow-y: auto;
+  height: auto;
+}
+.items-container {
+/* Fond noir translucide */
+  background-color: rgba(0, 0, 0, 0.65); 
+  
+  /* L'effet de flou (Glassmorphism) */
+  backdrop-filter: blur(10px);
+  
+  /* Changement de la couleur du texte pour qu'il soit lisible sur le noir */
+  color: #f7f0f0;
+  width: 100%;
+  padding-right: 10px;
+  padding-left: 10px;
+  
+  padding-top: 30px;
+  padding-bottom: 40px;
+  
+  overflow-x: clip;
+  box-sizing: border-box; /* Crucial pour que le padding ne fasse pas déborder */
+  
+  
+  min-height: 100vh; 
+  
+}
+
+
+.items-grid {
+  display: grid;
+  gap: 3px;
+  grid-template-columns: repeat(4, 1fr);  
+  width: 100%;            
+  margin: 150px auto 0;   
+  
+  
+}
+.item-card{
+  padding-top:  10px;
+  padding-bottom: 10px;
+  box-sizing: border-box;
+  text-align: center;
+  height: 600px;
+  display: flex;     
+  flex-direction: column; 
+  justify-content: space-between; 
+}
+
+.item-image {
+  position: relative;
+  
+  width: 100%;
+  height: 510px;
+  overflow: hidden;
+
+}
+.item-image img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+.item-details {
+  margin: 0;
+  display: flex;
+  flex-direction: column;
+}
+.item-name {
+margin: 15px 0 5px 0; 
+ background-color: transparent; /* Supprime le bleu de test */
+  font-family: 'Playfair Display', serif; /* Exemple */
+  font-size: 1.2rem;
+  text-align: center;
+  
+}
+.item-actions {
+    position: relative; /* Pour aider au positionnement si besoin */
+
+  display: flex;
+  align-items: center;
+  width: 100%;
+}
+.item-price {
+  
+  margin-top: 0px;
+  font-weight: bold;
+  font-size: 1.2rem;
+  
+  /* ASTUCE : flex: 1 permet au prix de prendre tout l'espace 
+     et combiné au text-align, il se centre parfaitement */
+  flex: 1; 
+  text-align: center;
+  padding-left: 0px; /* On compense l'espace des icônes pour un centrage parfait */
+}
+
+.icon-group {
+  position: absolute; 
+  top: -25px;      
+  right: 15px;        
+  display: flex;
+  flex-direction: row; /* Aligne les icônes côte à côte */
+  gap: 4px;           /* Espace entre les deux boutons */
+  z-index: 10;
+  background-color: transparent; /* On enlève la couleur aquamarine */
+}
+.icon-group button {
+  background: none;
+  border: none;
+  cursor: pointer;
+  font-size: 1.4rem;
+  padding: 5;
+  color: #f7f0f0; /*
+  
+
+   /* Couleur de base */
+}
+
+/* --- Panier --- */
+
+.quick-select {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  width: 100%;
+  background-color: white;
+  opacity: 0;
+  transform: translateY(100%); /* Fond blanc comme sur ta photo */
+  padding: 7px 7px;
+  box-sizing: border-box;
+  z-index: 10;
+
+  /* --- ANIMATION --- */
+  
+  transition: all 0.4s cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+.item-card:hover .quick-select {
+  opacity: 1;
+  transform: translateY(0); 
+}
+
+.select-title {
+  font-size: 0.85rem;
+  margin: 10px 0;
+  color: #000;
+}
+
+.size-options, .length-options {
+  display: flex;
+  justify-content: center;
+  gap: 15px;
+  margin-bottom: 10px;
+}
+
+.size-options span, .length-options span {
+  font-size: 0.9rem;
+  cursor: pointer;
+  color: #000;
+  /* On prépare le cercle à l'avance pour éviter les sauts */
+  width: 28px;
+  height: 28px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  border-radius: 50%;
+  border: 1px solid transparent; /* Bordure invisible par défaut */
+  transition: all 0.2s ease;     /* Animation douce pour l'apparition du cercle */
+
+}
+
+
+
+.size-options span:hover, 
+.size-selected {
+  border: 1px solid black;
+}
+/*
+.size-disabled {
+  color: #ccc !important; 
+}
+  */
+
+.length-options span:hover, 
+.length-selected {
+  font-weight: bold;
+  text-underline-offset: 4px; /* Décolle la ligne du texte pour plus de classe */
+}
+
+
+.add-to-cart-final {
+  width: 100%;
+  background: black;
+    
+  
+  color: #f7f0f0;
+
+  border: none;
+  padding: 10px;
+  margin-top: 15px;
+  cursor: pointer;
+  text-transform: uppercase;
+  font-weight: bold;
+}
+  

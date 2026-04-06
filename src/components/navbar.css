@@ -1,0 +1,256 @@
+
+.menu-overlay {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100vw;
+  height: 100vh;
+  background: rgba(0, 0, 0, 0.2); 
+  z-index: 4998; 
+}
+.menu-wrapper {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 100vh;
+  z-index: 5000;
+  display: flex; 
+  transform: translateX(-100%); 
+  transition: transform 0.4s cubic-bezier(0.4, 0, 0.2, 1);
+}
+.menu-wrapper.active {
+  transform: translateX(0);
+}
+
+
+.side-menu {
+  
+  position: relative;
+  width: 350px; 
+  height: 100vh;
+  background-color: white;
+  z-index: 2;
+  transition: left 0.4s ease; 
+  padding: 40px 20px;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+  box-shadow: 1px 0 10px rgba(0,0,0,0.1);
+  
+}
+.sub-panel {
+  position: absolute;
+  left: 0px; 
+  top: 0;
+  width: 250px;
+  height: 100vh;
+  background: white;
+ 
+  transform: translateX(0);
+  z-index: 1;
+  
+  transition: transform 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+  padding: 80px 40px;
+  
+  border: none;  
+}
+
+.sub-panel.active {
+  transform: translateX(350px);
+  box-shadow: 5px 0 15px rgba(0,0,0,0.05);
+  border-left: 1px solid #eee;
+  
+}
+
+
+.side-menu.active {
+  left: 0;
+}
+
+.menu-header {
+  font-weight: bold;
+  border-bottom: 2px solid black;
+  display: inline-block;
+  width: fit-content;
+  margin-bottom: 30px;
+  font-size: 1.2rem;
+}
+
+.menu-item {
+  display: block;
+  font-size: 1.8rem; 
+  font-weight: 700;
+  margin-bottom: 20px;
+  cursor: pointer;
+  text-transform: uppercase;
+  color: black;
+  font-family: 'Helvetica', sans-serif; 
+}
+
+.menu-item.soldes {
+  color: white;
+  background-color: #e3192d;
+  padding: 5px 10px;
+  width: fit-content;
+}
+
+.close-icon {
+  align-self: flex-start;
+  font-size: 1.5rem;
+  cursor: pointer;
+  margin-bottom: 20px;
+}
+
+
+
+.search-wrapper {
+  position: relative;
+  width: 96%;
+  margin: 20px 0 40px 0; 
+}
+
+.search-input {
+  width: 100%;
+  padding: 10px 35px 10px 0; 
+  border: none;
+  border-bottom: 1px solid #ccc; 
+  font-size: 1.1rem;
+  outline: none;
+  background: transparent;
+  font-family: 'Helvetica', sans-serif;
+  transition: border-color 0.3s ease;
+}
+
+.search-input:focus {
+  border-bottom: 2px solid black;
+}
+
+.search-icon {
+  position: absolute;
+  right: 0;
+  top: 50%;
+  transform: translateY(-50%);
+  color: #333;
+  pointer-events: none; 
+}
+
+
+
+
+.sub-panel-content {
+  opacity: 0;
+  transition: opacity 0.4s ease;
+}
+
+.sub-panel.active .sub-panel-content {
+  opacity: 1;
+}
+
+.menu-item.category {
+  display: flex;
+  justify-content: space-between;
+  cursor: pointer;
+  font-weight: bold;
+}
+
+.sub-item {
+  display: block;
+  padding: 12px 0;
+  font-size: 1.1rem;
+  cursor: pointer;
+}
+
+.new-tag {
+  font-size: 0.7rem;
+  font-weight: bold;
+  margin-left: 5px;
+}
+
+/* ---NAVBAR --- */
+
+.navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  z-index: 1000;
+  display: flex;
+  align-items: center;      /* Centre verticalement les éléments */
+  justify-content: space-between; /* Un à gauche, un au centre, un à droite */
+  padding: 0px 40px;       /* Espace à l'intérieur de la barre */
+  background-color: #ffffff;  /* Pour voir votre image Home.jpg derrière */
+  width: 100%;
+  height: 95px;
+  
+  box-sizing: border-box; /* Très important pour inclure le padding dans la largeur */
+}
+
+
+/* L'icône Menu (les 3 barres) */
+.menu-icon {
+  flex: 1;
+  cursor: pointer;
+  display: flex;
+  flex-direction: column;
+  gap: 4px; /* Espace entre les barres */
+  width: 30px;
+}
+
+.bar {
+  width: 20px;
+  height: 1.5px;
+  background-color: #333; /* Couleur des barres */
+}
+
+/* Le Logo au centre */
+.logo-text {
+  flex: 0;
+  /* On utilise la police importée */
+  font-family: 'Great Vibes', cursive; 
+  /* Ajustements pour correspondre à la capture */
+  font-size: 3.5rem;   /* Taille assez grande */
+  font-weight: 400;    /* Pas trop gras pour rester élégant */
+  color: #000000;      /* Noir pur */
+  letter-spacing: 1px; /* Espace léger entre les lettres */
+  margin: 0;           /* Enlève les marges par défaut */
+  
+  /* Optionnel : Inclinaison si besoin */
+  font-style: italic; 
+}
+
+/* Les liens à droite */
+.nav-links {
+  flex: 1;
+  display: flex;
+  align-items: center;    /* Force l'alignement sur l'axe central horizontal */
+  justify-content: flex-end; 
+  /* Garde l'alignement à droite */
+  padding-right: 0px;       /* Augmente cette valeur pour "pousser" vers la gauche */
+  gap: 50px; /* Espace entre Account et Wishlist */
+}
+.ai-sticker {
+  width: 70px;            /* Taille fixe pour ne pas déformer la ligne */
+  height: auto;
+  flex-shrink: 0; 
+  cursor: pointer;        
+}
+.ai-sticker:hover {
+  transform: scale(1.1) rotate(5deg); /* Grossit un peu et penche légèrement */
+}
+
+.nav-item {
+  text-decoration: none;
+  color: #333;            /* Un gris très foncé/noir plus doux */
+  /* Utilise la même police que ton logo ou une police sans-serif moderne */
+  font-family: serif; 
+  font-size: 1.2rem;      /* Ajuste la taille ici */
+  font-weight: 500;
+  white-space: nowrap;    /* Empêche le texte de se couper */
+  transition: color 0.3s;
+}
+.nav-item:hover {
+  opacity: 0.6; /* Petit effet au survol */
+}
+
+
+
+
